@@ -2,7 +2,7 @@
 
 面向人和 AI Agent 的 CloudFile 操作入口：角色手册、实用 Skills，以及逐步交付的通用 CLI。
 
-当前状态：**文档与 Skills 初始版本；尚未发布或实现 `cloudfile` CLI**。Skills 是工作流指导，不代表相应命令已可执行，尚未完成真实场景验收。
+单实例只读文件 MCP 与 cloudfile-files Skill 可从仓库安装。[安装与接入](mcp/README.md)。通用 `cloudfile` CLI 仍在规划中。
 
 ## 按角色开始
 
@@ -23,7 +23,7 @@
 - [cloudfile-import](skills/cloudfile-import/SKILL.md)：导入规划、执行状态、恢复与报告。
 - [cloudfile-diagnose](skills/cloudfile-diagnose/SKILL.md)：实例与访问异常诊断。
 
-阅读 Skill 时保留仓库目录结构，其相对链接指向同仓库手册。当前不提供仅复制单个 Skill 文件的独立安装包。
+cloudfile-files 可独立安装；其余 Skill 的相对链接依赖完整 Toolkit 目录。
 
 ## 仓库职责
 

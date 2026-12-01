@@ -9,3 +9,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+
+# Local Python distributions
+/dist/

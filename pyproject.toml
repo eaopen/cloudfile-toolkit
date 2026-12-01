@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cloudfile-mcp"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.26,<2", "httpx>=0.27,<1", "beautifulsoup4>=4.12,<5", "extract-msg>=0.54,<0.56"]
+
+[project.scripts]
+cloudfile-mcp = "cloudfile_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp/cloudfile_mcp"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"skills/cloudfile-files/SKILL.md" = "share/cloudfile-mcp/skills/cloudfile-files/SKILL.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/mcp", "/skills/cloudfile-files", "/LICENSE", "/pyproject.toml"]
