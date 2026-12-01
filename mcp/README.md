@@ -6,14 +6,14 @@
 python3 -m venv .venv
 .venv/bin/pip install .
 mkdir -p ~/.agents/skills/cloudfile-files
-cp .venv/share/cloudfile-mcp/skills/cloudfile-files/SKILL.md ~/.agents/skills/cloudfile-files/
+cp -R .venv/share/cloudfile-mcp/skills/cloudfile-files/. ~/.agents/skills/cloudfile-files/
 ```
 
 一个进程连接一个 Hub。将 CLOUDFILE_URL 设为用户可达的 HTTPS 基址（保留部署前缀）；本机测试允许 loopback HTTP。Hub 需提供 V2 search、authorization/v1/directory-entries、protection/v2/status 和返回 oid 的原生路径下载接口。搜索依赖实例的 Meilisearch；读取原件独立于搜索。文件服务分域时设置 CLOUDFILE_DOWNLOAD_ORIGIN 为受信任文件服务源站。
 
 ### 新版 Hub 直连（推荐）
 
-实例在 `seahub_settings.py` 启用 `CF_ENABLE_FILE_MCP = True` 并安装本包 0.2.0 后，远程客户端连接 `<Hub 基址>/mcp`，使用个人 Hub API Token 作为 Bearer。四个工具与本地适配器使用同一工具定义。新部署可直接选用这个入口，原实例不需要额外的凭据映射文件。联邦目录仅用于发现实例。
+实例在 `seahub_settings.py` 启用 `CF_ENABLE_FILE_MCP = True` 并安装本包 0.2.0 或 0.2.1 后，远程客户端连接 `<Hub 基址>/mcp`，使用个人 Hub API Token 作为 Bearer。四个工具与本地适配器使用同一工具定义。新部署可直接选用这个入口，原实例不需要额外的凭据映射文件。联邦目录仅用于发现实例。
 
 ### 个人客户端
 
@@ -36,3 +36,15 @@ cp .venv/share/cloudfile-mcp/skills/cloudfile-files/SKILL.md ~/.agents/skills/cl
 ```sh
 .venv/bin/python -m unittest discover -s mcp/tests
 ```
+
+### 同名库与本地连接
+
+在受信任的本地 JSON 文件中绑定端点与凭据名称，例如：
+
+```json
+{"directory":{"url":"https://portal.example.org/mcp","token_env":"DIRECTORY_TOKEN"},
+ "instances":{"design":{"url":"https://design.example.org/mcp","token_env":"DESIGN_TOKEN"},
+              "archive":{"url":"https://archive.example.org/mcp","token_env":"ARCHIVE_TOKEN"}}}
+```
+
+使用工具包的 Python 运行 Skill 的 scripts/handoff.py。目录令牌需要目录 MCP 的 audience 和 directory.read，各实例令牌由对应 Hub 签发。端点与本地配置不一致时脚本停止；请核对管理配置。
